@@ -6,7 +6,12 @@
 
 <p align="center">Minecraft Java 1.21.1 · NeoForge 21.1.268+ · Java 21 · Optional server support</p>
 
-Write `Sword of tw{Gondor}` on an anvil to put **Gondor** in Tengwar while keeping **Sword of** in your usual font. Inline Tengwar works in any game language. You can also select **Quenya (Arda)** to use Tengwar Pixel throughout the game.
+Better Quenya lets you use **Tengwar**, Tolkien’s Elvish script, throughout Minecraft or just where you want it.
+
+- **[Use Elvish script throughout the game](#full-quenya-mode).** Select **Quenya (Arda)** as your game language. Menus, item names, tooltips and chat automatically use Tengwar Pixel. The language menu keeps its usual font so you can always switch back.
+- **[Add Elvish script to individual words or phrases](#inline-tengwar).** Keep any game language and type `tw{your text}` almost anywhere you can write, including chat, books, signs, item names and name tags. Only the text inside the braces changes.
+
+For example, rename a sword to `Sword of tw{Gondor}` on an anvil. **Sword of** stays in your usual font, and **Gondor** appears in Tengwar.
 
 ## Installation
 
