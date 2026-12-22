@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+logoFile="pack.png"
+logoBlur=false
+authors="Norkos"
+credits="Tengwar Pixel · Tengwar Quenya (Daniel Steven Smith)"
+description='''
+Choose Quenya in Language Settings to see Tengwar in menus, chat, books and signs. The language menu keeps its usual font so you can always switch back.
+
+Tengwar Pixel is built in. No resource pack or server installation required.
+'''
+
+[[mixins]]
+config="better_quenya.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="CLIENT"
