@@ -3,7 +3,12 @@
   "minVersion": "0.8",
   "package": "dev.nokros.better_quenya.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["FontMixin"],
+  "mixins": ["AnvilMixin", "SignMixin", "BookMixin", "ServerChatMixin"],
+  "client": [
+    "FontMixin", "LanguageMixin", "SplitterMixin", "TranslationMixin",
+    "SendChatMixin", "ReceiveChatMixin", "ChatDisplayMixin", "AnvilScreenMixin", "SignEditMixin",
+    "BookEditMixin", "BookTitleMixin", "BookViewMixin", "EditBoxMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

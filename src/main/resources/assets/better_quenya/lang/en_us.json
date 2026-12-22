@@ -1,3 +1,3 @@
 {
-  "fml.menu.mods.info.description.better_quenya": "Choose §eQuenya§r in Language Settings to see Tengwar in menus, chat, books and signs. The language menu keeps its usual font so you can always switch back.\n\n§eTengwar Pixel§r is built in. No resource pack or server installation required."
+  "fml.menu.mods.info.description.better_quenya": "Write §e\\tw{Arda 123}§r in any language to display Tengwar letters and numerals. Choose §eQuenya§r to use Tengwar Pixel throughout the game.\n\nInstall on the client for local rendering. Optional server support hides markup from players without the mod."
 }

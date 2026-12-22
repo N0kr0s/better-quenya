@@ -8,12 +8,12 @@ version="${mod_version}"
 displayName="${mod_name}"
 logoFile="pack.png"
 logoBlur=false
-authors="Norkos"
+authors="Nokros"
 credits="Tengwar Pixel · Tengwar Quenya (Daniel Steven Smith)"
 description='''
-Choose Quenya in Language Settings to see Tengwar in menus, chat, books and signs. The language menu keeps its usual font so you can always switch back.
+Write tw{Arda 123} in any language to display Tengwar letters and numerals. Choose Quenya to use Tengwar Pixel throughout the game.
 
-Tengwar Pixel is built in. No resource pack or server installation required.
+Install on the client for local rendering. Optional server support hides markup from players without the mod.
 '''
 
 [[mixins]]
@@ -24,11 +24,11 @@ modId="neoforge"
 type="required"
 versionRange="[${neo_version},)"
 ordering="NONE"
-side="CLIENT"
+side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="minecraft"
 type="required"
 versionRange="${minecraft_version_range}"
 ordering="NONE"
-side="CLIENT"
+side="BOTH"
