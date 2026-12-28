@@ -9,9 +9,11 @@ displayName="${mod_name}"
 logoFile="pack.png"
 logoBlur=false
 authors="Nokros"
-credits="Tengwar Pixel · Tengwar Quenya (Daniel Steven Smith)"
+credits="Pixel fonts based on layouts by Daniel Steven Smith, Morten Bek and Johan Winge"
 description='''
-Write tw{Arda 123} in any language to display Tengwar letters and numerals. Choose Quenya to use Tengwar Pixel throughout the game.
+Write in Tengwar or Cirth in any language. Try tw{Arda} for Quenya, km{Moria} for Angerthas Moria or mr{calma} for Tengwar Annatar.
+
+Choose Quenya to use Tengwar throughout the game. Pick Quenya or Annatar in the mod settings.
 
 Install on the client for local rendering. Optional server support hides markup from players without the mod.
 '''

@@ -1,3 +1,10 @@
 {
-  "fml.menu.mods.info.description.better_quenya": "Write §e\\tw{Arda 123}§r in any language to display Tengwar letters and numerals. Choose §eQuenya§r to use Tengwar Pixel throughout the game.\n\nInstall on the client for local rendering. Optional server support hides markup from players without the mod."
+  "fml.menu.mods.info.description.better_quenya": "Write in Tengwar or Cirth in any language. Try §e\\tw{Arda}§r for Quenya, §e\\km{Moria}§r for Angerthas Moria or §e\\mr{calma}§r for Tengwar Annatar.\n\nChoose §eQuenya§r to use Tengwar throughout the game. Pick Quenya or Annatar in the mod settings.\n\nInstall on the client for local rendering. Optional server support hides markup from players without the mod.",
+  "better_quenya.configuration.title": "Better Quenya",
+  "better_quenya.configuration.section.better.quenya.client.toml": "Client settings",
+  "better_quenya.configuration.section.better.quenya.client.toml.title": "Better Quenya",
+  "better_quenya.configuration.quenyaFont": "Quenya font",
+  "better_quenya.configuration.quenyaFont.tooltip": "Applies when the game language is Quenya (Arda). Inline markers keep their own fonts.",
+  "better_quenya.configuration.quenyaFont.TW": "Tengwar Quenya (TW)",
+  "better_quenya.configuration.quenyaFont.MR": "Annatar Italic (MR)"
 }

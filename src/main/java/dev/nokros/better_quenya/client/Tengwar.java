@@ -3,18 +3,13 @@ package dev.nokros.better_quenya.client;
 import java.text.Normalizer;
 import java.util.Locale;
 import java.util.Map;
-import java.util.function.BiConsumer;
-import java.util.regex.Pattern;
 
-/** Quenya spelling to Tengwar Pixel's key layout and precomposed atlas. */
+/** Quenya spelling to the shared part of the Quenya and Annatar atlases. */
 public final class Tengwar {
     private static final String BASES = "1qaz2wsx3edc4rfv5tgb6yhn!QAZ@WSX7ujm8ik,9ol.]`~";
     private static final int COLUMNS = 79; // forms per base, in composer order
     private static final String SHORT = "aeiou", LONG = "áéíóú";
     private static final String DIGITS = "ðñòóôõö÷øù";
-    private static final Pattern SUPPORTED = Pattern.compile("[a-zA-ZáéíóúÁÉÍÓÚäëïöüÄËÏÖÜñÑ0-9]");
-    private static final Pattern UNITS = Pattern.compile("\\X");
-
     // Form indices are fixed by the order of the precomposed atlas in Tengwar Pixel.
     private enum Modifier {
         NONE(-1, 0),
@@ -45,26 +40,6 @@ public final class Tengwar {
             Map.entry("n", "5"), Map.entry("ñ", "g"), Map.entry("p", "q"), Map.entry("q", "z"),
             Map.entry("r", "6"), Map.entry("s", "8"), Map.entry("t", "1"), Map.entry("v", "y"),
             Map.entry("w", "n"), Map.entry("x", "a8"), Map.entry("y", "h"), Map.entry("z", "k"));
-
-    public static void convert(String input, BiConsumer<Boolean, String> emit) {
-        // Treat an emoji sequence (including digit keycaps) as a single unit.
-        var units = UNITS.matcher(input);
-        var run = new StringBuilder();
-        boolean latin = false;
-        while (units.find()) {
-            String unit = units.group();
-            String normalized = Normalizer.normalize(unit, Normalizer.Form.NFC);
-            boolean supported = normalized.length() == 1 && SUPPORTED.matcher(normalized).matches();
-            if (supported != latin && !run.isEmpty()) {
-                emit.accept(latin, latin ? word(run.toString()) : run.toString());
-                run.setLength(0);
-            }
-            latin = supported;
-            run.append(supported ? normalized : unit);
-        }
-        if (!run.isEmpty())
-            emit.accept(latin, latin ? word(run.toString()) : run.toString());
-    }
 
     private static char glyph(char base, int form) {
         return (char) (0xe000 + BASES.indexOf(base) * COLUMNS + form);

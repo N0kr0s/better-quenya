@@ -12,7 +12,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-// Only offsets travel over the optional channel. Vanilla still owns all message text.
+// Only offsets and font IDs travel over the optional channel. Vanilla still owns all message text.
 public record ChatMarks(UUID sender, long timestamp, long salt, int[] offsets)
         implements CustomPacketPayload {
     public static final Type<ChatMarks> TYPE =

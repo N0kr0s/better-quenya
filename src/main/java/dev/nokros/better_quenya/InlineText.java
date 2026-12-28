@@ -5,7 +5,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
 
 public final class InlineText {
-    public static final String RUN = "better_quenya.run";
     public static final String ESCAPE = "better_quenya.literal";
 
     public static MutableComponent store(String source) {
@@ -21,8 +20,9 @@ public final class InlineText {
         for (var span : text.spans()) {
             if (span.start() > last)
                 out.append(text.plain().substring(last, span.start()));
-            out.append(Component.translatableWithFallback(
-                    span.escaped() ? ESCAPE : RUN, "%s", text.plain().substring(span.start(), span.end())));
+            String key = span.escaped() ? ESCAPE : span.font().key;
+            out.append(Component.translatableWithFallback(key, "%s",
+                    text.plain().substring(span.start(), span.end())));
             last = span.end();
         }
         if (last < text.plain().length())
@@ -38,18 +38,15 @@ public final class InlineText {
 
     private static void append(Component component, StringBuilder text) {
         var contents = component.getContents();
-        if (contents instanceof TranslatableContents t && "%s".equals(t.getFallback())
-                && (RUN.equals(t.getKey()) || ESCAPE.equals(t.getKey()))) {
-            if (RUN.equals(t.getKey()))
-                text.append("tw{").append(contentsText(component)).append('}');
-            else
-                text.append('\\').append(contentsText(component));
-        } else
-            text.append(contentsText(component));
+        String value = component.plainCopy().getString();
+        if (contents instanceof TranslatableContents t && "%s".equals(t.getFallback())) {
+            InlineFont font = InlineFont.byKey(t.getKey());
+            if (font != null)
+                value = font.opening + value + "}";
+            else if (ESCAPE.equals(t.getKey()) && Markup.hasMarker(value))
+                value = "\\" + value;
+        }
+        text.append(value);
         for (Component sibling : component.getSiblings()) append(sibling, text);
-    }
-
-    private static String contentsText(Component component) {
-        return component.plainCopy().getString();
     }
 }

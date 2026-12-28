@@ -2,6 +2,7 @@ package dev.nokros.better_quenya.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import dev.nokros.better_quenya.Markup;
 import dev.nokros.better_quenya.client.InlineRender;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
@@ -15,7 +16,7 @@ abstract class EditBoxMixin {
 
     @Unique
     private void better_quenya$edit(Runnable action) {
-        if (getValue().contains("tw{"))
+        if (Markup.hasMarker(getValue()))
             InlineRender.edit(action);
         else
             action.run();

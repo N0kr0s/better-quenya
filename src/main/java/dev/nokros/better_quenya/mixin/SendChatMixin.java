@@ -17,7 +17,7 @@ abstract class SendChatMixin {
                     target = "Lnet/neoforged/neoforge/client/ClientHooks;onClientSendMessage(Ljava/lang/String;)Ljava/lang/String;"))
     private String better_quenya$plain(String original, @Share("markup") LocalRef<Markup> pending) {
         var listener = (ClientPacketListener) (Object) this;
-        if (!original.contains("tw{") || !listener.hasChannel(ChatMarks.TYPE))
+        if (!Markup.hasMarker(original) || !listener.hasChannel(ChatMarks.TYPE))
             return original;
         Markup markup = Markup.parse(original);
         if (markup.spans().isEmpty() || markup.plain().isBlank())

@@ -1,5 +1,6 @@
 package dev.nokros.better_quenya.mixin;
 
+import dev.nokros.better_quenya.InlineFont;
 import dev.nokros.better_quenya.InlineText;
 import dev.nokros.better_quenya.client.InlineRender;
 import net.minecraft.network.chat.Style;
@@ -14,10 +15,9 @@ abstract class TranslationMixin {
             at = @At("HEAD"), argsOnly = true, require = 1)
     private Style better_quenya$mark(Style style) {
         var translation = (TranslatableContents) (Object) this;
-        return switch (translation.getKey()) {
-            case InlineText.RUN -> style.withFont(InlineRender.MARKED);
-            case InlineText.ESCAPE -> style.withFont(InlineRender.PLAIN);
-            default -> style;
-        };
+        if (InlineText.ESCAPE.equals(translation.getKey()))
+            return style.withFont(InlineRender.PLAIN);
+        var font = InlineFont.byKey(translation.getKey());
+        return font == null ? style : style.withFont(font.marked);
     }
 }

@@ -3,6 +3,7 @@ package dev.nokros.better_quenya.client;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import dev.nokros.better_quenya.BetterQuenya;
+import dev.nokros.better_quenya.InlineFont;
 import dev.nokros.better_quenya.Markup;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,8 +25,6 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 public final class InlineRender {
     public static final ResourceLocation PLAIN =
             ResourceLocation.fromNamespaceAndPath(BetterQuenya.MOD_ID, "plain");
-    public static final ResourceLocation MARKED =
-            ResourceLocation.fromNamespaceAndPath(BetterQuenya.MOD_ID, "marked");
     private record Run(String text, ResourceLocation font) {}
     private static final Cache<String, List<Run>> CACHE = CacheBuilder.newBuilder().maximumSize(512).build();
 
@@ -68,9 +67,9 @@ public final class InlineRender {
             if (span.escaped())
                 result.add(new Run(part, PLAIN));
             else
-                Tengwar.convert(part,
-                        (converted, value)
-                                -> result.add(new Run(value, converted ? BetterQuenya.TENGWAR : PLAIN)));
+                Transliteration.convert(span.font(), part,
+                        (font, value)
+                                -> result.add(new Run(value, font == null ? PLAIN : font.resource)));
             from = span.end();
         }
         if (from < parsed.plain().length())
@@ -94,11 +93,12 @@ public final class InlineRender {
         public <T> Optional<T> visit(StyledContentConsumer<T> visitor, Style parent) {
             return original.visit((style, s) -> {
                 ResourceLocation font = style.getFont();
-                if (font.equals(PLAIN) || font.equals(BetterQuenya.TENGWAR))
+                if (font.equals(PLAIN) || InlineFont.isFont(font))
                     return visitor.accept(style, s);
-                if (font.equals(MARKED))
-                    s = "tw{" + s + "}";
-                if (!s.contains("tw{"))
+                InlineFont marked = InlineFont.byMark(font);
+                if (marked != null)
+                    s = marked.opening + s + "}";
+                else if (!Markup.hasMarker(s))
                     return visitor.accept(style, s);
                 for (var run : runs(s)) {
                     Optional<T> value =

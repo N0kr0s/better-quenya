@@ -40,6 +40,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     // Specify the version of NeoForge to use.
     version = project.neo_version
+    addModdingDependenciesTo(sourceSets.test)
 
     parchment {
         mappingsVersion = project.parchment_mappings_version
@@ -125,6 +126,7 @@ jar {
 }
 
 test {
+    workingDir = layout.buildDirectory.get().asFile
     useJUnitPlatform()
 }
 

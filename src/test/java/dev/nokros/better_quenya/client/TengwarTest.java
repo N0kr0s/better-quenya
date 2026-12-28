@@ -2,6 +2,7 @@ package dev.nokros.better_quenya.client;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import dev.nokros.better_quenya.InlineFont;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -39,14 +40,14 @@ class TengwarTest {
     @Test
     void mixedUnicode() {
         StringBuilder plain = new StringBuilder(), glyphs = new StringBuilder();
-        Tengwar.convert("Arda 42! Мир 漢字 한글 عربي 👨‍👩‍👧 1️⃣",
-                (converted, run) -> (converted ? glyphs : plain).append(run));
+        Transliteration.convert(InlineFont.QUENYA, "Arda 42! Мир 漢字 한글 عربي 👨‍👩‍👧 1️⃣",
+                (converted, run) -> (converted != null ? glyphs : plain).append(run));
         assertEquals(" ! Мир 漢字 한글 عربي 👨‍👩‍👧 1️⃣", plain.toString());
         assertEquals(Tengwar.word("Arda") + "ôò", glyphs.toString());
     }
 
     @Test
     void longTextIsStackSafe() {
-        Tengwar.convert("calma".repeat(10000), (converted, run) -> assertEquals(30000, run.length()));
+        Transliteration.convert(InlineFont.QUENYA, "calma".repeat(10000), (converted, run) -> assertEquals(30000, run.length()));
     }
 }

@@ -1,6 +1,8 @@
 package dev.nokros.better_quenya.mixin;
 
-import dev.nokros.better_quenya.BetterQuenya;
+import dev.nokros.better_quenya.InlineFont;
+import dev.nokros.better_quenya.Markup;
+import dev.nokros.better_quenya.client.ClientConfig;
 import dev.nokros.better_quenya.client.InlineRender;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -19,21 +21,23 @@ abstract class FontMixin {
     // Both text measurement and glyph rendering use this lookup.
     @ModifyVariable(method = "getFontSet", at = @At("HEAD"), argsOnly = true)
     private ResourceLocation better_quenya$selectFont(ResourceLocation original) {
-        if (original.equals(InlineRender.PLAIN) || original.equals(InlineRender.MARKED))
+        if (original.equals(InlineRender.PLAIN) || InlineFont.byMark(original) != null)
             return Minecraft.DEFAULT_FONT;
+        if (InlineFont.isFont(original))
+            return original;
         Minecraft client = Minecraft.getInstance();
         if (client == null || InlineRender.editing()) {
             return original;
         }
 
         var languages = client.getLanguageManager();
-        return languages != null && "qya_aa".equals(languages.getSelected()) ? BetterQuenya.TENGWAR
-                                                                             : original;
+        return languages != null && "qya_aa".equals(languages.getSelected())
+                ? ClientConfig.quenyaFont() : original;
     }
 
     @Inject(method = "width(Ljava/lang/String;)I", at = @At("HEAD"), cancellable = true)
     private void better_quenya$width(String text, CallbackInfoReturnable<Integer> result) {
-        if (text != null && text.contains("tw{") && !InlineRender.editing())
+        if (text != null && Markup.hasMarker(text) && !InlineRender.editing())
             result.setReturnValue(((Font) (Object) this).width(Component.literal(text)));
     }
 
@@ -42,7 +46,7 @@ abstract class FontMixin {
     private void better_quenya$draw(String text, float x, float y, int color, boolean shadow, Matrix4f matrix,
             MultiBufferSource buffer, Font.DisplayMode mode, int background, int light, boolean bidi,
             CallbackInfoReturnable<Integer> result) {
-        if (text.contains("tw{") && !InlineRender.editing())
+        if (Markup.hasMarker(text) && !InlineRender.editing())
             result.setReturnValue(((Font) (Object) this)
                             .drawInBatch(Component.literal(text), x, y, color, shadow, matrix, buffer, mode,
                                     background, light));
